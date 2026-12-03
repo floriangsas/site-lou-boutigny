@@ -20,3 +20,6 @@ Dans `images/logo/` : logo bordeaux et blanc (SVG et PNG transparent), icône ca
 
 ## Mentions légales
 Renseignées le 3 décembre 2026 (attestations CCI et RCP MMA). À mettre à jour quand elles expirent : attestation Srjac Gestion le 18/04/2027, RCP le 31/08/2027, attestation David Gestion le 10/10/2027.
+
+## Nom de domaine
+Domaine choisi : louboutigny-immo.fr (à acheter chez OVH). Dans Netlify : Domain management › Add a domain, puis recopier dans la zone DNS OVH les enregistrements indiqués par Netlify. Le site déclare déjà cette adresse (balise canonical, partage sur les réseaux, robots.txt et sitemap.xml).
