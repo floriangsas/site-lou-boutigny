@@ -17,5 +17,6 @@ Photo d'accueil : `images/lou-boutigny-terrain.jpg` (photo Instagram de Lou, rec
 ## Logo
 Dans `images/logo/` : logo bordeaux et blanc (SVG et PNG transparent), icône carrée et ronde (SVG et PNG 512 px).
 
-## À compléter
-- Mentions légales : carte professionnelle (T), SIRET, garant, assurance RCP
+
+## Mentions légales
+Renseignées le 3 décembre 2026 (attestations CCI et RCP MMA). À mettre à jour quand elles expirent : attestation Srjac Gestion le 18/04/2027, RCP le 31/08/2027, attestation David Gestion le 10/10/2027.

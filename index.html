@@ -204,7 +204,7 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--wine); outl
 .site-footer { border-top: 1px solid var(--line); padding-block: 2rem; color: var(--muted); font-size: .85rem; }
 .site-footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
 .site-footer p { margin: 0; }
-.site-footer .legal { max-width: 46rem; }
+.site-footer .legal { max-width: 52rem; display: grid; gap: .5rem; }
 
 /* Touches personnelles */
 .card:hover { transform: translateY(-3px); box-shadow: 0 24px 48px -28px rgba(86,19,34,.45); }
@@ -276,7 +276,7 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--wine); outl
     <svg class="facade" viewBox="0 0 400 76" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M2 70 H18 V56 L26 48 H58 L66 56 V70 H76 V44 L84 30 L92 44 V70 H102 V50 H118 V34 L126 6 L134 34 V70 H146 V62 a10 10 0 0 1 20 0 V70 H186 V48 L200 32 L214 48 V70 H226 V38 H246 V48 H262 V22 H282 V52 H298 V40 H316 V70 H398"/></svg>
     <div class="wrap">
       <div>
-        <p class="eyebrow">Votre agente immobilière de proximité · Vexin et Val-de-Marne</p>
+        <p class="eyebrow">Votre commerciale en immobilier de proximité · Vexin et Val-de-Marne</p>
         <h1>Bonjour, moi c'est Lou. Parlons de <em>votre maison</em>, tout simplement.</h1>
         <p class="lead">Vendre ou acheter, c'est rarement qu'une affaire de mètres carrés : il y a une famille, des souvenirs, un nouveau départ. Je prends le temps de vous écouter, je viens chez vous, et je reste à vos côtés jusqu'à la remise des clés.</p>
         <ul class="warm-points">
@@ -313,13 +313,14 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--wine); outl
     <div class="wrap">
       <article class="letter">
         <p class="eyebrow">Qui suis-je</p>
-        <h2>Une agente immobilière qui vous ressemble</h2>
-        <p>Je vis à Us, dans le Vexin. Les villages, les longères, les petites routes entre les champs : c'est mon quotidien. Et côté Val-de-Marne, les bords de Marne et leurs pavillons en meulière n'ont plus de secret pour moi.</p>
+        <h2>Une commerciale en immobilier qui vous ressemble</h2>
+        <p>Je vis à Us, dans le Vexin. Les villages, les longères, les petites routes entre les champs : c'est mon quotidien.</p>
+        <p>Le Val-de-Marne, je le connais par le métier. J'y ai fait <strong>3 ans d'alternance</strong> comme commerciale en location et en gestion locative, et j'y accompagne aussi des ventes <strong>depuis 2 ans et demi</strong>. Les bords de Marne et leurs pavillons en meulière n'ont plus de secret pour moi.</p>
         <p>Pour moi, une vente réussie, <strong>ce n'est pas seulement un bon prix</strong>. C'est un vendeur qui se sent écouté, un acheteur qui se sent chez lui dès la première visite, et des clés qui changent de main dans la confiance.</p>
-        <p>Alors je prends le temps : un café chez vous, une vraie visite, des explications claires. Et surtout, <strong>je reste joignable</strong> du premier appel jusqu'au notaire.</p>
+        <p>Une vraie visite, des explications claires et, surtout, <strong>je reste joignable</strong> du premier appel jusqu'au notaire.</p>
         <div class="signature">
           <img src="images/lou-boutigny-portrait.jpg" alt="" width="58" height="58" loading="lazy">
-          <div><span class="hand">Lou</span><small>Agent commercial immobilier indépendant</small></div>
+          <div><span class="hand">Lou</span><small>Commerciale en immobilier</small></div>
         </div>
       </article>
       <ul class="engagements" aria-label="Mes engagements">
@@ -449,7 +450,7 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--wine); outl
       <div class="contact-info">
         <div>
           <p class="eyebrow">Contact</p>
-          <h2>On en parle autour d'un café ?</h2>
+          <h2>On en parle de vive voix</h2>
         </div>
         <p style="color:var(--muted);margin:0">Une visite, une question sur le marché, ou juste l'envie de parler de votre projet : écrivez-moi ou appelez-moi. Je réponds moi-même à chaque message.</p>
         <div class="contact-card"><img src="images/lou-boutigny-portrait.jpg" alt="" width="64" height="64" loading="lazy"><p><span class="hand" style="font-size:1.6rem">À très vite !</span><br><span style="color:var(--muted)">Lou</span></p></div>
@@ -502,7 +503,12 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--wine); outl
 <footer class="site-footer">
   <div class="wrap">
     <p><span class="hand footer-sign">Merci de votre visite !</span><br>© <span id="year">2026</span> Lou Boutigny Immobilier · Vexin &amp; Val-de-Marne</p>
-    <p class="legal">Lou Boutigny, agent commercial immobilier indépendant, immatriculée au RSAC sous le n° 109 586 214, domiciliée à Us (95450). Mandataire de SRJAC Gestion (SIREN 984 413 427, 4 Résidence Les Châteaux, 95450 Ableiges) et d'AGEVEDIM Immobilier (10 rue Brillet, 94130 Nogent-sur-Marne). Carte professionnelle de l'agence et assurance RCP : à compléter <span class="demo-note">À vérifier</span></p>
+    <div class="legal">
+      <p><strong>Mentions légales.</strong> Lou Boutigny, agent commercial immobilier indépendant, immatriculée au RSAC sous le n° 109 586 214, domiciliée à Us (95450). Titulaire d'attestations de collaborateur délivrées par la CCI Paris Île-de-France. Ne peut recevoir aucun fonds, effet ou valeur.</p>
+      <p>Pour le compte de la SARL Srjac Gestion, 4 Résidence Les Châteaux, 95450 Ableiges (n° unique d'identification 984 413 427), carte professionnelle n° CPI 9501 2024 000 000 013 délivrée par la CCI Paris Île-de-France, représentant légal : Renaud Biard. Attestation de collaborateur n° ADC 9501 2026 000 000 190, valable jusqu'au 18/04/2027.</p>
+      <p>Pour le compte de la SARL David Gestion, 4 Résidence Les Châteaux, 95450 Ableiges (n° unique d'identification 520 808 643), carte professionnelle n° CPI 9401 2018 000 033 068 délivrée par la CCI Paris Île-de-France, représentant légal : Renaud Biard. Attestation de collaborateur n° ADC 9501 2026 000 000 191, valable jusqu'au 10/10/2027.</p>
+      <p>Responsabilité civile professionnelle : MMA IARD Assurances Mutuelles et MMA IARD SA, contrat MMA PRO-PME n° 150 731 580, valable du 15/09/2026 au 31/08/2027.</p>
+    </div>
   </div>
 </footer>
 
@@ -513,10 +519,10 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--wine); outl
   // Biens d'exemple : à remplacer par les vrais mandats (photo = chemin vers images/xxx.jpg une fois en ligne)
   // Biens confiés à Lou (source : pages SeLoger de SRJAC Gestion et AGEVEDIM, 2 décembre 2026). Photos : photo principale de chaque annonce SeLoger.. Pour ajouter une photo : photo: "images/nom.jpg"
   var BIENS = [
-    {"ref": "LB-01", "type": "Appartement", "titre": "T3 neuf, dernier étage", "quartier": "Herblay-sur-Seine (95220)", "prix": 241000, "surface": 61.6, "pieces": 3, "chambres": 2, "dpe": "", "statut": "Neuf", "desc": "Première occupation, 3 pièces au 4e et dernier étage, quartier La Plaine.", "scene": "immeuble", "lien": "https://www.seloger.com/annonce/achat/ile-de-france/val-d-oise-95/herblay-sur-seine-95220/25L8GU169SW2", "photo": "https://cdnihddipa.cloudimg.io/1/d/6/a/1d6a24da-34b4-4538-8108-a8fd2a493a50.jpg?ci_seal=401ea6273fb13738b4b10c9e353bf7286c7b25b2&w=525&h=394"},
-    {"ref": "LB-02", "type": "Appartement", "titre": "T3 neuf en rez-de-chaussée", "quartier": "Herblay-sur-Seine (95220)", "prix": 217000, "surface": 74, "pieces": 3, "chambres": 2, "dpe": "", "statut": "Neuf", "desc": "Première occupation, 74 m² en rez-de-chaussée d'une petite résidence, centre-ville.", "scene": "immeuble", "lien": "https://www.seloger.com/annonce/achat/ile-de-france/val-d-oise-95/herblay-sur-seine-95220/26HWE89K67DV", "photo": "https://cdnihddipa.cloudimg.io/c/f/4/1/cf410260-b524-4d1c-817b-afe824e7e015.png?ci_seal=7e5af56772fbbfe6de445e54ac6536e3e0277a4e&w=525&h=394"},
+    {"ref": "LB-01", "type": "Appartement", "titre": "T3 au dernier étage", "quartier": "Herblay-sur-Seine (95220)", "prix": 241000, "surface": 61.6, "pieces": 3, "chambres": 2, "dpe": "", "statut": "", "desc": "3 pièces au 4e et dernier étage, quartier La Plaine.", "scene": "immeuble", "lien": "https://www.seloger.com/annonce/achat/ile-de-france/val-d-oise-95/herblay-sur-seine-95220/25L8GU169SW2", "photo": "https://cdnihddipa.cloudimg.io/1/d/6/a/1d6a24da-34b4-4538-8108-a8fd2a493a50.jpg?ci_seal=401ea6273fb13738b4b10c9e353bf7286c7b25b2&w=525&h=394"},
+    {"ref": "LB-02", "type": "Appartement", "titre": "T3 en rez-de-chaussée", "quartier": "Herblay-sur-Seine (95220)", "prix": 217000, "surface": 74, "pieces": 3, "chambres": 2, "dpe": "", "statut": "", "desc": "74 m² en rez-de-chaussée d'une petite résidence, centre-ville.", "scene": "immeuble", "lien": "https://www.seloger.com/annonce/achat/ile-de-france/val-d-oise-95/herblay-sur-seine-95220/26HWE89K67DV", "photo": "https://cdnihddipa.cloudimg.io/c/f/4/1/cf410260-b524-4d1c-817b-afe824e7e015.png?ci_seal=7e5af56772fbbfe6de445e54ac6536e3e0277a4e&w=525&h=394"},
     {"ref": "LB-03", "type": "Appartement", "titre": "Duplex 4 pièces", "quartier": "Herblay-sur-Seine (95220)", "prix": 255000, "surface": 92.6, "pieces": 4, "chambres": 3, "dpe": "", "statut": "Nouveau", "desc": "Duplex de 92,6 m² avec 3 chambres, quartier de la Tournade.", "scene": "immeuble", "lien": "https://www.seloger.com/annonce/achat/ile-de-france/val-d-oise-95/herblay-sur-seine-95220/26G7W8992IRQ", "photo": "https://cdnihddipa.cloudimg.io/b/d/f/6/bdf6ce27-0cba-4d3c-96a6-76bcd81e7d7c.jpg?ci_seal=d03ce53f1483bdb5c076ba677839086e3fc40e95&w=525&h=394"},
-    {"ref": "LB-04", "type": "Appartement", "titre": "Duplex neuf 2 pièces", "quartier": "Herblay-sur-Seine (95220)", "prix": 130000, "surface": 29.5, "pieces": 2, "chambres": 1, "dpe": "", "statut": "Neuf", "desc": "Première occupation, duplex au 1er étage, centre-ville.", "scene": "immeuble", "lien": "https://www.seloger.com/annonce/achat/ile-de-france/val-d-oise-95/herblay-sur-seine-95220/26FW35HG5MZP", "photo": "https://cdnihddipa.cloudimg.io/f/e/8/c/fe8c7a3f-10d0-450c-bac9-bb4b1dd9ee28.png?ci_seal=426bcceb5c59ff36060a90f84b8e1a9838b1a863&w=525&h=394"},
+    {"ref": "LB-04", "type": "Appartement", "titre": "Duplex 2 pièces", "quartier": "Herblay-sur-Seine (95220)", "prix": 130000, "surface": 29.5, "pieces": 2, "chambres": 1, "dpe": "", "statut": "", "desc": "Duplex au 1er étage, centre-ville.", "scene": "immeuble", "lien": "https://www.seloger.com/annonce/achat/ile-de-france/val-d-oise-95/herblay-sur-seine-95220/26FW35HG5MZP", "photo": "https://cdnihddipa.cloudimg.io/f/e/8/c/fe8c7a3f-10d0-450c-bac9-bb4b1dd9ee28.png?ci_seal=426bcceb5c59ff36060a90f84b8e1a9838b1a863&w=525&h=394"},
     {"ref": "LB-05", "type": "Appartement", "titre": "2 pièces en centre-ville", "quartier": "Herblay-sur-Seine (95220)", "prix": 179000, "surface": 48.2, "pieces": 2, "chambres": 1, "dpe": "", "statut": "", "desc": "2 pièces de 48,2 m² en rez-de-chaussée, au cœur d'Herblay.", "scene": "immeuble", "lien": "https://www.seloger.com/annonce/achat/ile-de-france/val-d-oise-95/herblay-sur-seine-95220/26AJ2T9XVM7A", "photo": "https://cdnihddipa.cloudimg.io/b/c/9/8/bc9896dc-06a4-4e7d-8cf1-cb92ee34faf9.jpg?ci_seal=10de5677fc33a080da72dece2e7f3e3ed10835e1&w=525&h=394"},
     {"ref": "LB-06", "type": "Maison", "titre": "Maison 6 pièces avec jardin", "quartier": "Herblay-sur-Seine (95220)", "prix": 289000, "surface": 97, "pieces": 6, "chambres": 3, "dpe": "", "statut": "Sous offre", "desc": "97 m² habitables sur 170 m² de terrain, quartier Les Bellevues.", "scene": "meuliere", "lien": "https://www.seloger.com/annonce/achat/ile-de-france/val-d-oise-95/herblay-sur-seine-95220/264HBB2NQYLU", "photo": "https://cdnihddipa.cloudimg.io/2/b/9/e/2b9e2f78-9e37-4483-ada3-7b1a5d2171e8.png?ci_seal=7bf275b90c121d9d463a09a53e43312a16eaf289&w=525&h=394"},
     {"ref": "LB-07", "type": "Appartement", "titre": "2 pièces à l'Hermitage", "quartier": "Pontoise (95300)", "prix": 165000, "surface": 44, "pieces": 2, "chambres": 1, "dpe": "", "statut": "", "desc": "44 m² au 1er étage, quartier de l'Hermitage.", "scene": "immeuble", "lien": "https://www.seloger.com/annonce/achat/ile-de-france/val-d-oise-95/pontoise-95300/26D6BGA6NMY5", "photo": "https://cdnihddipa.cloudimg.io/0/f/0/6/0f06e48d-80c7-42bf-a50f-a89d582af96a.jpg?ci_seal=95980bb86a2703fcb2dfff81efe90fbc0a402bd9&w=525&h=394"},
