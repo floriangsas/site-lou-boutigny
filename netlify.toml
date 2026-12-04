@@ -6,3 +6,16 @@
   [headers.values]
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
+
+# Une seule redirection vers l'adresse principale (sans www, en https)
+[[redirects]]
+  from = "http://www.louboutigny-immo.fr/*"
+  to = "https://louboutigny-immo.fr/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.louboutigny-immo.fr/*"
+  to = "https://louboutigny-immo.fr/:splat"
+  status = 301
+  force = true
