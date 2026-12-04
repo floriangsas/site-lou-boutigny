@@ -23,3 +23,11 @@ Renseignées le 3 décembre 2026 (attestations CCI et RCP MMA). À mettre à jou
 
 ## Nom de domaine
 Domaine choisi : louboutigny-immo.fr (à acheter chez OVH). Dans Netlify : Domain management › Add a domain, puis recopier dans la zone DNS OVH les enregistrements indiqués par Netlify. Le site déclare déjà cette adresse (balise canonical, partage sur les réseaux, robots.txt et sitemap.xml).
+
+## Pages villes (SEO local)
+
+Les pages `immobilier-us/`, `immobilier-ableiges/`, `immobilier-vexin/`, `immobilier-pontoise/`, `immobilier-epiais-rhus/`, `immobilier-herblay-sur-seine/`, `immobilier-beaumont-sur-oise/` et `immobilier-val-de-marne/` sont générées, ainsi que `assets/site.css` et `sitemap.xml`, par :
+
+    python3 outils/pages-villes.py
+
+Relancez-le après chaque changement des biens (liste `BIENS` dans index.html) ou des styles. Les textes de chaque ville sont dans ce script.

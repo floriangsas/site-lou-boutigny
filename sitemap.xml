@@ -1,4 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://louboutigny-immo.fr/</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://louboutigny-immo.fr/</loc><lastmod>2026-12-04</lastmod><priority>1.0</priority></url>
+  <url><loc>https://louboutigny-immo.fr/immobilier-us/</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://louboutigny-immo.fr/immobilier-ableiges/</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://louboutigny-immo.fr/immobilier-vexin/</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://louboutigny-immo.fr/immobilier-pontoise/</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://louboutigny-immo.fr/immobilier-epiais-rhus/</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://louboutigny-immo.fr/immobilier-herblay-sur-seine/</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://louboutigny-immo.fr/immobilier-beaumont-sur-oise/</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
+  <url><loc>https://louboutigny-immo.fr/immobilier-val-de-marne/</loc><lastmod>2026-12-04</lastmod><priority>0.8</priority></url>
 </urlset>
