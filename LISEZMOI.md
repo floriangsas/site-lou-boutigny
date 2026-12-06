@@ -38,3 +38,7 @@ Aucun script ne doit être écrit directement dans les pages HTML : le JavaScrip
 ## Pages biens et villages
 
 `python3 outils/pages-villes.py` génère aussi une page par bien dans `biens/<titre-ville-ref>/` (même adresse que le lien des cartes de l'accueil, calculée dans `assets/accueil.js`) et les pages des villages du Vexin (Santeuil, Le Perchay, Courcelles-sur-Viosne, Marines). La FAQ de l'accueil est dans `index.html`, avec ses données pour Google (FAQPage) dans le `<head>` : modifier les deux ensemble.
+
+## Blog (/blog/)
+
+Les textes des articles sont dans `outils/blog-articles.md`. Après une modification, lancer `python3 outils/blog.py` : il régénère /blog/, les pages articles (avec FAQ et données structurées) et ajoute leurs adresses au sitemap.
