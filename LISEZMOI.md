@@ -34,3 +34,7 @@ Relancez-le après chaque changement des biens (liste `BIENS` dans index.html) o
 
 ## Scripts et badge Netlify
 Aucun script ne doit être écrit directement dans les pages HTML : le JavaScript est dans `assets/accueil.js` (accueil, liste des biens) et `assets/menu.js` (pages villes). La règle de sécurité de `netlify.toml` n'autorise que ces fichiers, ce qui empêche aussi le badge « Powered by Netlify » de s'afficher par-dessus les boutons. Pour modifier les biens : `assets/accueil.js`, puis `python3 outils/pages-villes.py`.
+
+## Pages biens et villages
+
+`python3 outils/pages-villes.py` génère aussi une page par bien dans `biens/<titre-ville-ref>/` (même adresse que le lien des cartes de l'accueil, calculée dans `assets/accueil.js`) et les pages des villages du Vexin (Santeuil, Le Perchay, Courcelles-sur-Viosne, Marines). La FAQ de l'accueil est dans `index.html`, avec ses données pour Google (FAQPage) dans le `<head>` : modifier les deux ensemble.
