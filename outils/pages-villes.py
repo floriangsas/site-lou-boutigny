@@ -35,6 +35,10 @@ css = re.search(r"<style>(.*?)</style>", index, re.S).group(1)
 .city-links a:hover { text-decoration: underline; }
 .empty-city { padding: 1.25rem 1.5rem; border-radius: var(--radius); background: var(--stone); max-width: 60ch; }
 .card-media img { width: 100%; height: 100%; object-fit: cover; }
+.card h3 a { color: inherit; text-decoration: none; }
+.card h3 a:hover { text-decoration: underline; }
+.bien-detail { display: grid; grid-template-columns: 1.2fr 1fr; gap: 2rem; align-items: start; }
+@media (max-width: 720px) { .bien-detail { grid-template-columns: 1fr; } }
 """, encoding="utf-8")
 
 # 2. Biens, lus dans index.html
@@ -45,6 +49,17 @@ BIENS = json.loads(re.sub(r",\s*\]$", "]", biens_src.strip()))
 def fmt(n):
     s = f"{n:,.1f}".rstrip("0").rstrip(".") if isinstance(n, float) and n % 1 else f"{int(n):,}"
     return s.replace(",", " ").replace(".", ",")
+
+import unicodedata
+def slugify(t):
+    t = unicodedata.normalize("NFKD", t).encode("ascii", "ignore").decode().lower()
+    return re.sub(r"[^a-z0-9]+", "-", t).strip("-")
+
+def ville_de(b):
+    return re.sub(r"\s*\(.*\)", "", b["quartier"]).strip()
+
+for b in BIENS:
+    b["slug"] = slugify(f'{b["titre"]} {ville_de(b)} {b["ref"]}')
 
 def card(b):
     e = html.escape
@@ -58,7 +73,7 @@ def card(b):
     media = f'<img src="{e(b["photo"])}" alt="{e(b["titre"])}, {e(b["quartier"])}" loading="lazy" referrerpolicy="no-referrer">' if b.get("photo") else ""
     voir = f'<a class="ref" href="{e(b["lien"])}" target="_blank" rel="noopener">Voir l\'annonce sur SeLoger</a>' if b.get("lien") else ""
     return (f'<article class="card"><div class="card-media">{media}<div class="badges">{badges}</div></div>'
-            f'<div class="card-body"><div class="card-top"><div><h3>{e(b["titre"])}</h3><div class="where">{e(b["quartier"])}</div></div>'
+            f'<div class="card-body"><div class="card-top"><div><h3><a href="/biens/{b["slug"]}/">{e(b["titre"])}</a></h3><div class="where">{e(b["quartier"])}</div></div>'
             f'<div class="price">{fmt(b["prix"])} €</div></div><dl class="specs">{specs}</dl><p class="desc">{e(b["desc"])}</p></div>'
             f'<div class="card-foot"><span class="dpe">{"DPE non requis" if b["type"] == "Terrain" else "DPE sur l&#39;annonce"}</span>{voir}'
             f'<a class="btn btn-wine" href="/#contact">Demander une visite</a></div></article>')
@@ -76,7 +91,7 @@ PAGES = [
             ("Une estimation juste, faite sur place", "Je viens chez vous, je prends le temps de visiter, de vous écouter, et je vous donne un prix argumenté à partir des ventes récentes du secteur. Pas un chiffre flatteur pour décrocher un mandat : le prix auquel votre maison peut vraiment se vendre."),
             ("Acheter à Us et autour", "Vous cherchez une maison à Us, à Ableiges ou dans un village voisin ? Dites-moi ce que vous voulez vraiment. Je connais les biens qui sortent, parfois avant qu'ils ne soient en ligne."),
         ],
-        "voisins": ["immobilier-ableiges", "immobilier-vexin", "immobilier-pontoise", "immobilier-epiais-rhus"],
+        "voisins": ["immobilier-ableiges", "immobilier-le-perchay", "immobilier-santeuil", "immobilier-courcelles-sur-viosne", "immobilier-vexin", "immobilier-epiais-rhus"],
     },
     {
         "slug": "immobilier-ableiges", "ville": "Ableiges", "cp": "95450", "match": ["Ableiges"],
@@ -102,7 +117,7 @@ PAGES = [
             ("Le Parc naturel régional, ça compte", "Beaucoup de communes font partie du Parc naturel régional du Vexin français. Pour les acheteurs, c'est un vrai atout. Pour un projet de travaux ou de construction, c'est aussi des règles à connaître : je vous oriente vers les bonnes personnes avant de signer."),
             ("Les villages où j'interviens le plus", "Us, Ableiges, Épiais-Rhus et les villages voisins du Vexin français. Je me déplace aussi partout dans le Val-d'Oise : si votre commune n'est pas dans la liste, appelez-moi quand même."),
         ],
-        "voisins": ["immobilier-us", "immobilier-ableiges", "immobilier-epiais-rhus"],
+        "voisins": ["immobilier-us", "immobilier-ableiges", "immobilier-epiais-rhus", "immobilier-santeuil", "immobilier-le-perchay", "immobilier-courcelles-sur-viosne", "immobilier-marines"],
         "ailleurs": ["immobilier-pontoise", "immobilier-herblay-sur-seine", "immobilier-beaumont-sur-oise"],
     },
     {
@@ -165,6 +180,57 @@ PAGES = [
             ("Investir ou acheter sa résidence principale", "Mon expérience en gestion locative m'aide à conseiller les investisseurs : loyer réaliste, charges, travaux à prévoir. Et pour une résidence principale, je vous fais visiter en vous disant les choses franchement."),
         ],
         "voisins": ["immobilier-vexin", "immobilier-us"],
+    },
+
+    # Villages du Vexin français autour d'Us (liste proposée, à confirmer par Lou)
+    {
+        "slug": "immobilier-santeuil", "ville": "Santeuil", "cp": "95640", "match": ["Santeuil"],
+        "title": "Immobilier à Santeuil (95640) : vendre, acheter, estimer | Lou Boutigny",
+        "desc": "Vendre ou acheter une maison à Santeuil, dans le Vexin français : estimation gratuite à domicile par Lou Boutigny, commerciale en immobilier installée à Us. Réponse sous 24 h.",
+        "h1": "Immobilier à Santeuil : <em>une voisine</em> pour votre projet",
+        "lead": "Santeuil est un village du Vexin français, juste à côté d'Us où j'habite. Je connais ses maisons, ses rues et ce que cherchent les familles qui veulent s'installer ici.",
+        "body": [
+            ("Vendre à Santeuil", "Dans un village comme Santeuil, il y a peu de biens en vente à la fois. Chaque maison doit être présentée avec soin et au bon prix dès le départ : un bien trop cher reste en ligne et finit par se vendre moins bien."),
+            ("Une estimation sur place, gratuite", "Je viens chez vous, je visite, je vous écoute, et je vous donne un prix argumenté à partir des ventes récentes du Vexin. Vous savez d'où vient le chiffre."),
+            ("Vous cherchez à acheter ?", "Laissez-moi votre recherche : je vous préviens dès qu'une maison à Santeuil ou dans un village voisin arrive, parfois avant qu'elle soit en ligne."),
+        ],
+        "voisins": ["immobilier-us", "immobilier-le-perchay", "immobilier-marines", "immobilier-vexin"],
+    },
+    {
+        "slug": "immobilier-le-perchay", "ville": "Le Perchay", "cp": "95450", "match": ["Le Perchay", "Perchay"],
+        "title": "Immobilier au Perchay (95450) : estimation et vente | Lou Boutigny",
+        "desc": "Vendre ou acheter au Perchay, village du Vexin français voisin d'Us : estimation gratuite à domicile avec Lou Boutigny, commerciale en immobilier. Réponse sous 24 h.",
+        "h1": "Immobilier au Perchay : <em>je connais</em> le village",
+        "lead": "Le Perchay est l'un des villages voisins d'Us, où j'habite. Quand je vous parle du marché ici, je vous parle de mon coin.",
+        "body": [
+            ("Vendre au Perchay", "Les acheteurs qui regardent Le Perchay cherchent le calme du Vexin, un jardin et une maison avec du caractère. Je mets en avant ce qui compte pour eux et je prépare les visites pour qu'elles se transforment en offres."),
+            ("Je m'occupe de tout", "Estimation, annonce, visites, négociation, suivi jusqu'au notaire : je reste votre seule interlocutrice, et je vous appelle après chaque visite."),
+        ],
+        "voisins": ["immobilier-us", "immobilier-santeuil", "immobilier-ableiges", "immobilier-vexin"],
+    },
+    {
+        "slug": "immobilier-courcelles-sur-viosne", "ville": "Courcelles-sur-Viosne", "cp": "95650", "match": ["Courcelles-sur-Viosne"],
+        "title": "Immobilier à Courcelles-sur-Viosne (95650) : estimation, vente | Lou Boutigny",
+        "desc": "Vendre ou acheter à Courcelles-sur-Viosne, dans la vallée de la Viosne : estimation gratuite avec Lou Boutigny, commerciale en immobilier installée à Us. Réponse sous 24 h.",
+        "h1": "Immobilier à Courcelles-sur-Viosne : <em>au calme</em>, près de tout",
+        "lead": "Courcelles-sur-Viosne est dans la vallée de la Viosne, comme Us et Ableiges. Un village recherché par ceux qui veulent la campagne sans s'éloigner de Pontoise.",
+        "body": [
+            ("Vendre à Courcelles-sur-Viosne", "Ici, le prix dépend beaucoup de l'emplacement dans le village, de l'extérieur et de l'état de la maison. Je vous donne une estimation qui tient compte de tout ça, chiffres à l'appui."),
+            ("Acheter dans la vallée de la Viosne", "Courcelles, Us, Ableiges : dites-moi ce que vous cherchez, je vous préviens dès qu'un bien qui vous correspond arrive."),
+        ],
+        "voisins": ["immobilier-us", "immobilier-ableiges", "immobilier-vexin", "immobilier-pontoise"],
+    },
+    {
+        "slug": "immobilier-marines", "ville": "Marines", "cp": "95640", "match": ["Marines"],
+        "title": "Immobilier à Marines (95640) : maisons, appartements, estimation | Lou Boutigny",
+        "desc": "Vendre ou acheter à Marines, bourg du Vexin français : estimation gratuite à domicile avec Lou Boutigny, commerciale en immobilier installée à Us. Réponse sous 24 h.",
+        "h1": "Immobilier à Marines : <em>le bourg</em> du Vexin",
+        "lead": "Marines est le bourg commerçant du Vexin, à quelques kilomètres d'Us. On y trouve des maisons de village comme des appartements, et une vraie demande d'acheteurs.",
+        "body": [
+            ("Vendre à Marines", "Commerces, écoles, services : Marines attire des familles et des primo-accédants. Je vous aide à fixer le bon prix et à présenter votre bien pour ces acheteurs-là."),
+            ("Une estimation gratuite et argumentée", "Je viens chez vous et je vous explique mon prix à partir des ventes récentes du secteur. Pas de chiffre flatteur pour décrocher un mandat."),
+        ],
+        "voisins": ["immobilier-santeuil", "immobilier-us", "immobilier-vexin", "immobilier-le-perchay"],
     },
 ]
 BY_SLUG = {p["slug"]: p for p in PAGES}
@@ -310,11 +376,136 @@ for p in PAGES:
     d.mkdir(exist_ok=True)
     (d / "index.html").write_text(page(p), encoding="utf-8")
 
-# 4. Sitemap
+# 4. Une page par bien
+def page_ville_de(b):
+    for p in PAGES:
+        if p["slug"] in ("immobilier-vexin",):
+            continue
+        if any(m in b["quartier"] for m in p["match"]):
+            return p
+    return None
+
+def bien_page(b):
+    e = html.escape
+    url = f"{SITE}/biens/{b['slug']}/"
+    ville = ville_de(b)
+    cp = re.search(r"\((\d{5})\)", b["quartier"]).group(1)
+    pv = page_ville_de(b)
+    title = f"{b['titre']} à vendre à {ville} ({cp}) · {fmt(b['prix'])} € | Lou Boutigny"
+    desc = f"{b['type']} à vendre à {ville} : {b['desc']} Prix {fmt(b['prix'])} €. Visite avec Lou Boutigny, commerciale en immobilier, réponse sous 24 h."
+    ld = [
+        {"@context": "https://schema.org", "@type": "RealEstateListing", "name": f"{b['titre']} à {ville}", "url": url,
+         "description": b["desc"], "image": b.get("photo") or f"{SITE}/images/lou-boutigny-terrain.jpg",
+         "offers": {"@type": "Offer", "price": b["prix"], "priceCurrency": "EUR", "availability": "https://schema.org/InStock"},
+         "contentLocation": {"@type": "Place", "address": {"@type": "PostalAddress", "addressLocality": ville, "postalCode": cp, "addressCountry": "FR"}},
+         "provider": {"@type": "RealEstateAgent", "name": "Lou Boutigny Immobilier", "url": SITE + "/", "telephone": TEL_LINK}},
+        {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Accueil", "item": SITE + "/"}]
+            + ([{"@type": "ListItem", "position": 2, "name": f"Immobilier {nom_court(pv)}", "item": f"{SITE}/{pv['slug']}/"}] if pv else [])
+            + [{"@type": "ListItem", "position": 3 if pv else 2, "name": b["titre"], "item": url}]},
+    ]
+    fil = '<a href="/">Accueil</a> › ' + (f'<a href="/{pv["slug"]}/">Immobilier {"en bords de Marne" if pv["slug"] == "immobilier-val-de-marne" else "à " + e(nom_court(pv))}</a> › ' if pv else "") + e(b["titre"])
+    media = (f'<img src="{e(b["photo"])}" alt="{e(b["titre"])}, {e(b["quartier"])}" referrerpolicy="no-referrer" style="width:100%;border-radius:var(--radius);aspect-ratio:4/3;object-fit:cover;background:var(--stone)">'
+             if b.get("photo") else "")
+    statut = f' · <strong>{e(b["statut"])}</strong>' if b.get("statut") else ""
+    seloger = f'<a class="btn btn-ghost" href="{e(b["lien"])}" target="_blank" rel="noopener">Voir l\'annonce complète sur SeLoger</a>' if b.get("lien") else ""
+    autres = [x for x in BIENS if x is not b and ville_de(x) == ville][:3]
+    autres_html = ""
+    if autres:
+        autres_html = ('<section class="section" style="padding-top:0"><div class="wrap"><h2>Mes autres biens à ' + e(ville) + '</h2>'
+                       '<div class="grid" style="margin-top:1.5rem">' + "".join(card(x) for x in autres) + '</div></div></section>')
+    retour = f'<li><a href="/{pv["slug"]}/">Immobilier {"en bords de Marne" if pv["slug"] == "immobilier-val-de-marne" else "à " + e(nom_court(pv))}</a></li>' if pv else ""
+    return f"""<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{e(title)}</title>
+<meta name="description" content="{e(desc)}">
+<link rel="canonical" href="{url}">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/images/logo/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#6e1a2b">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Lou Boutigny Immobilier">
+<meta property="og:title" content="{e(title)}">
+<meta property="og:description" content="{e(desc)}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{e(b.get('photo') or SITE + '/images/lou-boutigny-terrain.jpg')}">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&family=Caveat:wght@600&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+{HEADER}
+
+<main id="top">
+  <section class="hero city-hero">
+    <div class="wrap" style="display:block">
+      <nav class="breadcrumb" aria-label="Fil d'Ariane">{fil}</nav>
+      <p class="eyebrow">{e(b['type'])} à vendre · {e(b['quartier'])}{statut}</p>
+      <h1>{e(b['titre'])} à {e(ville)}</h1>
+      <p class="lead" style="font-size:1.6rem;font-weight:700;color:var(--wine)">{fmt(b['prix'])} €</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap bien-detail">
+      <div>{media}</div>
+      <div>
+        <dl class="specs">{card(b).split('<dl class="specs">')[1].split('</dl>')[0]}</dl>
+        <p style="line-height:1.7">{e(b['desc'])}</p>
+        <p class="ref">{"DPE non requis pour un terrain." if b["type"] == "Terrain" else "Diagnostic de performance énergétique (DPE), honoraires et descriptif complet sur l'annonce."} Réf. {e(b['ref'])}.</p>
+        <div class="hero-actions">
+          <a class="btn btn-wine" href="tel:{TEL_LINK}">Appeler Lou · {TEL}</a>
+          <a class="btn btn-ghost" href="/#contact">Demander une visite</a>
+          {seloger}
+        </div>
+        <p style="color:var(--muted);margin-top:1rem">Je vous réponds sous 24 h et je vous fais visiter moi-même.</p>
+      </div>
+    </div>
+  </section>
+  {autres_html}
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <h2>Vous vendez aussi ?</h2>
+      <p>Je viens estimer votre bien gratuitement, chez vous, et je vous donne un prix argumenté.</p>
+      <ul class="city-links">{retour}<li><a href="/#biens">Tous mes biens à vendre</a></li><li><a href="/#estimation">Faire estimer mon bien</a></li></ul>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p><span class="hand footer-sign">Merci de votre visite !</span><br>© {datetime.date.today().year} Lou Boutigny Immobilier · <a href="tel:{TEL_LINK}">{TEL}</a> · <a href="mailto:{EMAIL}">{EMAIL}</a></p>
+    {legal}
+  </div>
+</footer>
+
+<script src="/assets/menu.js" defer></script>
+</body>
+</html>
+"""
+
+(ROOT / "biens").mkdir(exist_ok=True)
+for b in BIENS:
+    d = ROOT / "biens" / b["slug"]
+    d.mkdir(exist_ok=True)
+    (d / "index.html").write_text(bien_page(b), encoding="utf-8")
+
+# 5. Sitemap
 today = datetime.date.today().isoformat()
-urls = [(SITE + "/", "1.0")] + [(f"{SITE}/{p['slug']}/", "0.8") for p in PAGES]
+urls = ([(SITE + "/", "1.0")] + [(f"{SITE}/{p['slug']}/", "0.8") for p in PAGES]
+        + [(f"{SITE}/biens/{b['slug']}/", "0.6") for b in BIENS])
 (ROOT / "sitemap.xml").write_text(
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + "".join(f"  <url><loc>{u}</loc><lastmod>{today}</lastmod><priority>{pr}</priority></url>\n" for u, pr in urls)
     + "</urlset>\n", encoding="utf-8")
-print(f"{len(PAGES)} pages générées, {len(BIENS)} biens lus.")
+print(f"{len(PAGES)} pages villes et {len(BIENS)} pages biens générées.")

@@ -338,8 +338,19 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--wine); outl
   .sticky-cta .btn-wine { flex: 1; }
   .site-footer { padding-bottom: 5.5rem; }
 }
+/* FAQ */
+.faq-list { display: grid; gap: .75rem; max-width: 800px; margin-top: 1.5rem; }
+.faq-item { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem 1.25rem; }
+.faq-item summary { cursor: pointer; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 1rem; }
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after { content: "+"; color: var(--wine); font-size: 1.3rem; line-height: 1; }
+.faq-item[open] summary::after { content: "−"; }
+.faq-item p { margin: .75rem 0 0; line-height: 1.7; color: var(--muted); }
+.portrait picture { display: contents; }
 </style>
 <!--PREVIEW-HEAD-END-->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Combien coûte une estimation ?", "acceptedAnswer": {"@type": "Answer", "text": "Rien. Je viens chez vous, je visite, et je vous donne un prix argumenté à partir des ventes récentes du secteur. Ça ne vous engage à rien."}}, {"@type": "Question", "name": "En combien de temps je reçois mon estimation ?", "acceptedAnswer": {"@type": "Answer", "text": "Je vous rappelle sous 24 heures pour fixer un rendez-vous. Après la visite, je vous présente mon estimation, en vous expliquant d'où vient le prix."}}, {"@type": "Question", "name": "Combien de temps faut-il pour vendre ?", "acceptedAnswer": {"@type": "Answer", "text": "Ça dépend surtout du prix de départ. Un bien estimé juste se vend en général en quelques semaines à quelques mois. Comptez ensuite environ trois mois entre l'offre acceptée et la signature chez le notaire."}}, {"@type": "Question", "name": "Quels documents préparer pour vendre ?", "acceptedAnswer": {"@type": "Answer", "text": "Votre titre de propriété, les diagnostics obligatoires (DPE, amiante, plomb, électricité, gaz selon l'âge du bien), la taxe foncière et, en copropriété, les derniers procès-verbaux d'assemblée générale et le règlement. Je vous aide à tout rassembler."}}, {"@type": "Question", "name": "Quels sont vos honoraires ?", "acceptedAnswer": {"@type": "Answer", "text": "Ils sont indiqués sur chaque annonce. Pour la vente de votre bien, je vous les présente clairement dès l'estimation, avant toute signature."}}, {"@type": "Question", "name": "Dans quels secteurs intervenez-vous ?", "acceptedAnswer": {"@type": "Answer", "text": "J'habite à Us et je connais très bien le Vexin français (Us, Ableiges, Épiais-Rhus et les villages voisins), le reste du Val-d'Oise et les bords de Marne. Je me déplace partout : appelez-moi, quel que soit votre secteur."}}]}</script>
+<link rel="preload" as="image" href="images/lou-boutigny-terrain.webp" type="image/webp" fetchpriority="high">
 </head>
 <body>
 <!--PREVIEW-BODY-START-->
@@ -380,7 +391,7 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--wine); outl
         <a class="hero-call" href="tel:+33782600650"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>07 82 60 06 50 <span>· appelez-moi, tout simplement</span></a>
       </div>
       <figure class="portrait">
-        <img src="images/lou-boutigny-terrain.jpg" alt="Lou Boutigny, souriante, tient un panneau « Je recherche des biens à vendre » sur le terrain" width="560" height="700" fetchpriority="high">
+        <picture><source srcset="images/lou-boutigny-terrain.webp" type="image/webp"><img src="images/lou-boutigny-terrain.jpg" alt="Lou Boutigny, souriante, tient un panneau « Je recherche des biens à vendre » sur le terrain" width="560" height="700" fetchpriority="high"></picture>
         <span class="hello" aria-hidden="true">À bientôt chez vous !</span>
         <span class="arrow-note hand" aria-hidden="true">c'est moi !<svg viewBox="0 0 60 40" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 30 C 20 36, 40 30, 54 12"/><path d="M44 12 L54 12 L52 22"/></svg></span>
         <figcaption><strong>Toujours sur le terrain</strong>Je cherche des biens pour mes acheteurs, peut-être le vôtre.</figcaption>
@@ -420,7 +431,7 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--wine); outl
       </ul>
       <div class="territoire">
         <div><p class="hand">Mon terrain de jeu</p><p class="terr-intro">Je me déplace partout, quel que soit votre secteur. Voici les villes où je connais le marché sur le bout des doigts.</p></div>
-        <div><h3><a href="/immobilier-vexin/">Vexin français</a></h3><ul class="villes"><li><a href="/immobilier-us/">Us</a></li><li><a href="/immobilier-ableiges/">Ableiges</a></li><li><a href="/immobilier-epiais-rhus/">Épiais-Rhus</a></li></ul></div>
+        <div><h3><a href="/immobilier-vexin/">Vexin français</a></h3><ul class="villes"><li><a href="/immobilier-us/">Us</a></li><li><a href="/immobilier-ableiges/">Ableiges</a></li><li><a href="/immobilier-epiais-rhus/">Épiais-Rhus</a></li><li><a href="/immobilier-le-perchay/">Le Perchay</a></li><li><a href="/immobilier-santeuil/">Santeuil</a></li><li><a href="/immobilier-courcelles-sur-viosne/">Courcelles-sur-Viosne</a></li><li><a href="/immobilier-marines/">Marines</a></li></ul></div>
         <div><h3>Val-d'Oise</h3><ul class="villes"><li><a href="/immobilier-pontoise/">Pontoise</a></li><li><a href="/immobilier-herblay-sur-seine/">Herblay-sur-Seine</a></li><li><a href="/immobilier-beaumont-sur-oise/">Beaumont-sur-Oise</a></li></ul></div>
         <div><h3><a href="/immobilier-val-de-marne/">Bords de Marne</a></h3><ul class="villes"><li><a href="/immobilier-val-de-marne/">Nogent-sur-Marne</a></li><li><a href="/immobilier-val-de-marne/">Fontenay-sous-Bois</a></li><li><a href="/immobilier-val-de-marne/">Vincennes</a></li><li><a href="/immobilier-val-de-marne/">Neuilly-sur-Marne</a></li></ul></div>
       </div>
@@ -533,6 +544,21 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--wine); outl
         <div class="form-status" role="status" hidden></div>
         <button class="btn btn-wine" type="submit">Recevoir mon estimation gratuite</button>
       </form>
+    </div>
+  </section>
+
+  <section class="section faq" id="questions">
+    <div class="wrap">
+      <p class="eyebrow">Vos questions</p>
+      <h2>Les questions qu'on me pose souvent</h2>
+      <div class="faq-list">
+        <details class="faq-item"><summary>Combien coûte une estimation ?</summary><p>Rien. Je viens chez vous, je visite, et je vous donne un prix argumenté à partir des ventes récentes du secteur. Ça ne vous engage à rien.</p></details>
+        <details class="faq-item"><summary>En combien de temps je reçois mon estimation ?</summary><p>Je vous rappelle sous 24 heures pour fixer un rendez-vous. Après la visite, je vous présente mon estimation, en vous expliquant d&#x27;où vient le prix.</p></details>
+        <details class="faq-item"><summary>Combien de temps faut-il pour vendre ?</summary><p>Ça dépend surtout du prix de départ. Un bien estimé juste se vend en général en quelques semaines à quelques mois. Comptez ensuite environ trois mois entre l&#x27;offre acceptée et la signature chez le notaire.</p></details>
+        <details class="faq-item"><summary>Quels documents préparer pour vendre ?</summary><p>Votre titre de propriété, les diagnostics obligatoires (DPE, amiante, plomb, électricité, gaz selon l&#x27;âge du bien), la taxe foncière et, en copropriété, les derniers procès-verbaux d&#x27;assemblée générale et le règlement. Je vous aide à tout rassembler.</p></details>
+        <details class="faq-item"><summary>Quels sont vos honoraires ?</summary><p>Ils sont indiqués sur chaque annonce. Pour la vente de votre bien, je vous les présente clairement dès l&#x27;estimation, avant toute signature.</p></details>
+        <details class="faq-item"><summary>Dans quels secteurs intervenez-vous ?</summary><p>J&#x27;habite à Us et je connais très bien le Vexin français (Us, Ableiges, Épiais-Rhus et les villages voisins), le reste du Val-d&#x27;Oise et les bords de Marne. Je me déplace partout : appelez-moi, quel que soit votre secteur.</p></details>
+      </div>
     </div>
   </section>
 
