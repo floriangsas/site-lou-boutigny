@@ -31,3 +31,6 @@ Les pages `immobilier-us/`, `immobilier-ableiges/`, `immobilier-vexin/`, `immobi
     python3 outils/pages-villes.py
 
 Relancez-le après chaque changement des biens (liste `BIENS` dans index.html) ou des styles. Les textes de chaque ville sont dans ce script.
+
+## Scripts et badge Netlify
+Aucun script ne doit être écrit directement dans les pages HTML : le JavaScript est dans `assets/accueil.js` (accueil, liste des biens) et `assets/menu.js` (pages villes). La règle de sécurité de `netlify.toml` n'autorise que ces fichiers, ce qui empêche aussi le badge « Powered by Netlify » de s'afficher par-dessus les boutons. Pour modifier les biens : `assets/accueil.js`, puis `python3 outils/pages-villes.py`.

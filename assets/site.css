@@ -216,7 +216,7 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--wine); outl
 .engagements .ico svg { width: 1.4rem; height: 1.4rem; }
 .engagements h3 { font-size: 1.05rem; margin-bottom: .2rem; }
 .engagements p { margin: 0; color: var(--muted); font-size: .95rem; }
-.territoire { grid-column: 1 / -1; display: grid; grid-template-columns: auto 1fr 1fr; gap: 1.5rem 2.5rem; align-items: start; border-top: 1px dashed var(--line); padding-top: 2rem; }
+.territoire { grid-column: 1 / -1; display: grid; grid-template-columns: auto 1fr 1fr 1fr; gap: 1.5rem 2.5rem; align-items: start; border-top: 1px dashed var(--line); padding-top: 2rem; }
 .territoire .hand { font-size: 1.9rem; transform: rotate(-2deg); margin: 0; }
 .terr-intro { margin: .6rem 0 0; color: var(--muted); font-size: .95rem; max-width: 17rem; }
 .territoire h3 { font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-family: var(--font-body); font-weight: 600; margin-bottom: .6rem; }

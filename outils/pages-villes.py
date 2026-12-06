@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Génère les pages « immobilier à <ville> » du site, le fichier assets/site.css et sitemap.xml.
 
-Source unique : index.html (styles et liste BIENS). À relancer après chaque modification
+Sources : index.html (styles, mentions légales) et assets/accueil.js (liste BIENS). À relancer après chaque modification
 des biens ou des styles :  python3 outils/pages-villes.py
 """
 import datetime
@@ -38,7 +38,8 @@ css = re.search(r"<style>(.*?)</style>", index, re.S).group(1)
 """, encoding="utf-8")
 
 # 2. Biens, lus dans index.html
-biens_src = re.search(r"var BIENS = (\[.*?\n  \]);", index, re.S).group(1)
+accueil_js = (ROOT / "assets" / "accueil.js").read_text(encoding="utf-8")
+biens_src = re.search(r"var BIENS = (\[.*?\n  \]);", accueil_js, re.S).group(1)
 BIENS = json.loads(re.sub(r",\s*\]$", "]", biens_src.strip()))
 
 def fmt(n):
@@ -91,24 +92,25 @@ PAGES = [
         "voisins": ["immobilier-us", "immobilier-vexin", "immobilier-pontoise", "immobilier-epiais-rhus"],
     },
     {
-        "slug": "immobilier-vexin", "ville": "le Vexin", "cp": "95", "match": ["Us (", "Ableiges", "Épiais-Rhus", "Pontoise"],
+        "slug": "immobilier-vexin", "ville": "le Vexin", "cp": "95", "match": ["Us (", "Ableiges", "Épiais-Rhus"],
         "title": "Immobilier dans le Vexin français (95) : maisons, terrains, estimation | Lou Boutigny",
-        "desc": "Vendre ou acheter une maison dans le Vexin français : Us, Ableiges, Épiais-Rhus, Pontoise et les villages alentour. Estimation gratuite, réponse sous 24 h.",
+        "desc": "Vendre ou acheter une maison dans le Vexin français : Us, Ableiges, Épiais-Rhus et les villages alentour. Estimation gratuite, réponse sous 24 h.",
         "h1": "Immobilier dans le Vexin : <em>je vis ici</em>, je vends ici",
         "lead": "Longères, corps de ferme, maisons en pierre, terrains à bâtir : le Vexin a ses propres règles. J'y vis, à Us, et j'accompagne les vendeurs et les acheteurs de tout le secteur.",
         "body": [
             ("Un marché de villages", "Dans le Vexin, chaque village a son ambiance et son prix. Une maison au cœur d'un village ne se vend pas comme une maison en bordure de route, et une longère à rénover ne se vend pas comme une maison prête à habiter. Je vous aide à trouver le bon prix et les bons acheteurs."),
             ("Le Parc naturel régional, ça compte", "Beaucoup de communes font partie du Parc naturel régional du Vexin français. Pour les acheteurs, c'est un vrai atout. Pour un projet de travaux ou de construction, c'est aussi des règles à connaître : je vous oriente vers les bonnes personnes avant de signer."),
-            ("Les villes où j'interviens le plus", "Us, Ableiges, Épiais-Rhus, Pontoise et les villages voisins, mais je me déplace partout dans le Val-d'Oise. Si votre commune n'est pas dans la liste, appelez-moi quand même."),
+            ("Les villages où j'interviens le plus", "Us, Ableiges, Épiais-Rhus et les villages voisins du Vexin français. Je me déplace aussi partout dans le Val-d'Oise : si votre commune n'est pas dans la liste, appelez-moi quand même."),
         ],
-        "voisins": ["immobilier-us", "immobilier-ableiges", "immobilier-epiais-rhus", "immobilier-pontoise", "immobilier-herblay-sur-seine", "immobilier-beaumont-sur-oise"],
+        "voisins": ["immobilier-us", "immobilier-ableiges", "immobilier-epiais-rhus"],
+        "ailleurs": ["immobilier-pontoise", "immobilier-herblay-sur-seine", "immobilier-beaumont-sur-oise"],
     },
     {
         "slug": "immobilier-pontoise", "ville": "Pontoise", "cp": "95300", "match": ["Pontoise"],
         "title": "Immobilier à Pontoise (95300) : appartements, maisons, estimation | Lou Boutigny",
-        "desc": "Vendre ou acheter à Pontoise : appartements et maisons, estimation gratuite à domicile par Lou Boutigny, commerciale en immobilier du Vexin. Réponse sous 24 h.",
+        "desc": "Vendre ou acheter à Pontoise : appartements et maisons, estimation gratuite à domicile par Lou Boutigny, commerciale en immobilier installée à Us, tout près. Réponse sous 24 h.",
         "h1": "Immobilier à Pontoise : <em>vendre</em> au bon prix",
-        "lead": "Pontoise, c'est la porte d'entrée du Vexin, à quelques minutes de chez moi. Centre historique, quartiers résidentiels, appartements proches des gares : chaque bien a son public.",
+        "lead": "Pontoise, préfecture du Val-d'Oise, est à quelques minutes de chez moi. Centre historique, quartiers résidentiels, appartements proches des gares : chaque bien a son public.",
         "body": [
             ("Vendre un appartement ou une maison à Pontoise", "À Pontoise, les acheteurs comparent beaucoup : la proximité des transports, l'état de la copropriété, l'extérieur. Je vous aide à préparer votre bien et votre dossier pour que les visites se transforment en offres."),
             ("Une estimation argumentée", "Je viens chez vous et je vous explique mon prix à partir des ventes récentes du quartier. Vous savez d'où vient le chiffre, et vous décidez en connaissance de cause."),
@@ -187,7 +189,7 @@ HEADER = """<header class="site-header">
   </div>
 </header>"""
 
-legal = re.search(r'(<details class="legal">.*?</details>)', index, re.S).group(1)
+legal = re.search(r'(<details class="legal"[^>]*>.*?</details>)', index, re.S).group(1)
 
 def page(p):
     e = html.escape
@@ -206,6 +208,10 @@ def page(p):
         label = "en bords de Marne" if s == "immobilier-val-de-marne" else ("dans " + v if v.startswith("le ") else "à " + v)
         return f'<li><a href="/{s}/">Immobilier {e(label)}</a></li>'
     voisins = "".join(lien(s) for s in p["voisins"])
+    ailleurs = ""
+    if p.get("ailleurs"):
+        ailleurs = ('<h2 style="margin-top:2rem">Ailleurs dans le Val-d\'Oise</h2><ul class="city-links">'
+                    + "".join(lien(s) for s in p["ailleurs"]) + "</ul>")
     ld = [
         {"@context": "https://schema.org", "@type": "RealEstateAgent", "name": "Lou Boutigny Immobilier",
          "url": SITE + "/", "image": SITE + "/images/lou-boutigny-portrait.jpg", "telephone": TEL_LINK, "email": EMAIL,
@@ -225,8 +231,12 @@ def page(p):
 <title>{e(p['title'])}</title>
 <meta name="description" content="{e(p['desc'])}">
 <link rel="canonical" href="{url}">
-<link rel="icon" href="/images/logo/icone-lou-boutigny.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/images/logo/icone-lou-boutigny.png">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/images/logo/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#6e1a2b">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:site_name" content="Lou Boutigny Immobilier">
@@ -278,6 +288,7 @@ def page(p):
     <div class="wrap">
       <h2>J'interviens aussi près de chez vous</h2>
       <ul class="city-links">{voisins}<li><a href="/">Tous mes biens et mon estimation</a></li></ul>
+      {ailleurs}
     </div>
   </section>
 </main>
@@ -289,17 +300,7 @@ def page(p):
   </div>
 </footer>
 
-<script>
-(function () {{
-  var tgl = document.querySelector(".menu-toggle"), menu = document.getElementById("menu");
-  if (!tgl || !menu) return;
-  tgl.addEventListener("click", function () {{
-    var open = tgl.getAttribute("aria-expanded") !== "true";
-    tgl.setAttribute("aria-expanded", String(open)); tgl.setAttribute("aria-label", open ? "Fermer le menu" : "Ouvrir le menu");
-    document.body.classList.toggle("menu-open", open);
-  }});
-}})();
-</script>
+<script src="/assets/menu.js" defer></script>
 </body>
 </html>
 """
