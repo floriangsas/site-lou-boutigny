@@ -91,15 +91,15 @@ PAGES = [
         "voisins": ["immobilier-us", "immobilier-vexin", "immobilier-pontoise", "immobilier-epiais-rhus"],
     },
     {
-        "slug": "immobilier-vexin", "ville": "le Vexin", "cp": "95", "match": ["Us (", "Ableiges", "Épiais-Rhus", "Pontoise"],
+        "slug": "immobilier-vexin", "ville": "le Vexin", "cp": "95", "match": ["Us (", "Ableiges", "Épiais-Rhus"],
         "title": "Immobilier dans le Vexin français (95) : maisons, terrains, estimation | Lou Boutigny",
-        "desc": "Vendre ou acheter une maison dans le Vexin français : Us, Ableiges, Épiais-Rhus, Pontoise et les villages alentour. Estimation gratuite, réponse sous 24 h.",
+        "desc": "Vendre ou acheter une maison dans le Vexin français : Us, Ableiges, Épiais-Rhus et les villages alentour. Estimation gratuite, réponse sous 24 h.",
         "h1": "Immobilier dans le Vexin : <em>je vis ici</em>, je vends ici",
         "lead": "Longères, corps de ferme, maisons en pierre, terrains à bâtir : le Vexin a ses propres règles. J'y vis, à Us, et j'accompagne les vendeurs et les acheteurs de tout le secteur.",
         "body": [
             ("Un marché de villages", "Dans le Vexin, chaque village a son ambiance et son prix. Une maison au cœur d'un village ne se vend pas comme une maison en bordure de route, et une longère à rénover ne se vend pas comme une maison prête à habiter. Je vous aide à trouver le bon prix et les bons acheteurs."),
             ("Le Parc naturel régional, ça compte", "Beaucoup de communes font partie du Parc naturel régional du Vexin français. Pour les acheteurs, c'est un vrai atout. Pour un projet de travaux ou de construction, c'est aussi des règles à connaître : je vous oriente vers les bonnes personnes avant de signer."),
-            ("Les villes où j'interviens le plus", "Us, Ableiges, Épiais-Rhus, Pontoise et les villages voisins, mais je me déplace partout dans le Val-d'Oise. Si votre commune n'est pas dans la liste, appelez-moi quand même."),
+            ("Les villes où j'interviens le plus", "Us, Ableiges, Épiais-Rhus et les villages voisins. Je me déplace aussi partout ailleurs dans le Val-d'Oise, à Pontoise, Herblay-sur-Seine ou Beaumont-sur-Oise. Si votre commune n'est pas dans la liste, appelez-moi quand même."),
         ],
         "voisins": ["immobilier-us", "immobilier-ableiges", "immobilier-epiais-rhus", "immobilier-pontoise", "immobilier-herblay-sur-seine", "immobilier-beaumont-sur-oise"],
     },
@@ -108,7 +108,7 @@ PAGES = [
         "title": "Immobilier à Pontoise (95300) : appartements, maisons, estimation | Lou Boutigny",
         "desc": "Vendre ou acheter à Pontoise : appartements et maisons, estimation gratuite à domicile par Lou Boutigny, commerciale en immobilier du Vexin. Réponse sous 24 h.",
         "h1": "Immobilier à Pontoise : <em>vendre</em> au bon prix",
-        "lead": "Pontoise, c'est la porte d'entrée du Vexin, à quelques minutes de chez moi. Centre historique, quartiers résidentiels, appartements proches des gares : chaque bien a son public.",
+        "lead": "Pontoise, préfecture du Val-d'Oise, est à quelques minutes de chez moi. Centre historique, quartiers résidentiels, appartements proches des gares : chaque bien a son public.",
         "body": [
             ("Vendre un appartement ou une maison à Pontoise", "À Pontoise, les acheteurs comparent beaucoup : la proximité des transports, l'état de la copropriété, l'extérieur. Je vous aide à préparer votre bien et votre dossier pour que les visites se transforment en offres."),
             ("Une estimation argumentée", "Je viens chez vous et je vous explique mon prix à partir des ventes récentes du quartier. Vous savez d'où vient le chiffre, et vous décidez en connaissance de cause."),

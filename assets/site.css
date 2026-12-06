@@ -305,9 +305,10 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--wine); outl
 /* Bouton estimation flottant sur mobile */
 .sticky-cta { display: none; }
 @media (max-width: 720px) {
-  .sticky-cta { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; padding: .6rem max(16px, env(safe-area-inset-right, 0px)) calc(.6rem + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); background: var(--bg); border-top: 1px solid var(--line); }
+  .sticky-cta { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; padding: .6rem max(16px, env(safe-area-inset-right, 0px)) calc(.6rem + var(--nf-badge, 64px) + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); background: var(--bg); border-top: 1px solid var(--line); }
+  /* Le badge « Powered by Netlify » (64 px, en bas à droite) se place sous les boutons, sans les cacher */
   .sticky-cta .btn-wine { flex: 1; }
-  .site-footer { padding-bottom: 5.5rem; }
+  .site-footer { padding-bottom: 9.5rem; }
 }
 
 /* Pages villes */
