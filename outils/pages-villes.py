@@ -182,6 +182,7 @@ HEADER = """<header class="site-header">
     <nav class="nav" id="menu" aria-label="Navigation principale">
       <a href="/#moi">Qui suis-je</a>
       <a href="/#biens">Mes biens</a>
+      <a href="/blog/">Conseils</a>
       <a href="/#estimation" class="m-only">Estimation gratuite</a>
       <a href="/#contact">Contact</a>
       <a class="btn btn-wine" href="/#estimation">Estimer mon bien</a>
@@ -313,6 +314,7 @@ for p in PAGES:
 # 4. Sitemap
 today = datetime.date.today().isoformat()
 urls = [(SITE + "/", "1.0")] + [(f"{SITE}/{p['slug']}/", "0.8") for p in PAGES]
+urls += [(f"{SITE}/{d.parent.relative_to(ROOT).as_posix()}/", "0.7") for d in sorted((ROOT / "blog").glob("**/index.html"))]  # blog (outils/blog.py)
 (ROOT / "sitemap.xml").write_text(
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + "".join(f"  <url><loc>{u}</loc><lastmod>{today}</lastmod><priority>{pr}</priority></url>\n" for u, pr in urls)

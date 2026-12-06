@@ -1,0 +1,25 @@
+/* Blog : pages /blog/ */
+.blog-prose { max-width: 72ch; }
+.blog-prose h2 { margin-top: 2.2rem; }
+.blog-prose h3 { margin: 1.4rem 0 .4rem; font-size: 1.05rem; }
+.blog-prose ul { padding-left: 1.2rem; line-height: 1.7; }
+.blog-prose li { margin-bottom: .35rem; }
+.blog-prose a:not(.btn) { color: var(--wine); }
+.blog-cta { margin-top: 2.5rem; padding: 1.5rem; border-radius: var(--radius); background: var(--wine-soft); }
+.blog-cta p { margin-top: 0; font-weight: 600; }
+.blog-cta .hero-actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+.blog-grid { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+.blog-card { display: flex; flex-direction: column; gap: .5rem; padding: 1.5rem; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line); color: inherit; text-decoration: none; transition: border-color .2s, transform .2s; }
+.blog-card:hover { border-color: var(--wine); transform: translateY(-2px); }
+.blog-card h2 { font-size: 1.25rem; margin: 0; }
+.blog-card p { margin: 0; color: var(--muted); line-height: 1.6; flex: 1; }
+.blog-more { color: var(--wine); font-weight: 600; }
+.blog-links a { white-space: normal; }
+/* FAQ (mêmes règles que l'accueil) */
+.faq-list { display: grid; gap: .75rem; max-width: 800px; margin-top: 1.5rem; }
+.faq-item { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem 1.25rem; }
+.faq-item summary { cursor: pointer; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 1rem; }
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after { content: "+"; color: var(--wine); font-size: 1.3rem; line-height: 1; }
+.faq-item[open] summary::after { content: "−"; }
+.faq-item p { margin: .75rem 0 0; line-height: 1.7; color: var(--muted); }
