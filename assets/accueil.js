@@ -37,6 +37,13 @@
     return '<svg viewBox="0 0 400 300" role="img" aria-label="Illustration en attendant la photo">' + sky + ground + s + '</svg>';
   }
 
+  // Même adresse que les pages générées par outils/pages-villes.py (/biens/<slug>/)
+  function slug(b) {
+    var ville = b.quartier.replace(/\s*\(.*\)/, "");
+    return (b.titre + " " + ville + " " + b.ref).normalize("NFKD").replace(/[\u0300-\u036f]/g, "")
+      .replace(/[^\x00-\x7f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+  }
+
   function card(b) {
     var badges = '<span class="badge">' + b.type + '</span>' + (b.statut ? '<span class="badge status">' + b.statut + '</span>' : '') + (b.exemple ? '<span class="badge">Exemple</span>' : '');
     var media = b.photo ? '<img src="' + b.photo + '" alt="' + b.titre + ', ' + b.quartier + '" loading="lazy" referrerpolicy="no-referrer" data-scene="' + b.scene + '">' : scene(b.scene);
@@ -49,7 +56,7 @@
     var voir = b.lien ? '<a class="ref" href="' + b.lien + '" target="_blank" rel="noopener">Voir l\'annonce sur SeLoger</a>' : '<span class="ref">Réf. ' + b.ref + '</span>';
     return '<article class="card" data-type="' + b.type + '">' +
       '<div class="card-media">' + media + '<div class="badges">' + badges + '</div></div>' +
-      '<div class="card-body"><div class="card-top"><div><h3>' + b.titre + '</h3><div class="where">' + b.quartier + '</div></div><div class="price">' + fmt.format(b.prix) + ' €</div></div>' +
+      '<div class="card-body"><div class="card-top"><div><h3><a href="/biens/' + slug(b) + '/">' + b.titre + '</a></h3><div class="where">' + b.quartier + '</div></div><div class="price">' + fmt.format(b.prix) + ' €</div></div>' +
       '<dl class="specs">' + specs + '</dl><p class="desc">' + b.desc + '</p></div>' +
       '<div class="card-foot">' + dpe + voir + '<a class="btn btn-wine" href="#contact" data-ref="' + b.ref + '">Demander une visite</a></div>' +
       '</article>';
