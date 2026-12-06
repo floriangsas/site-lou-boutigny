@@ -6,8 +6,12 @@
 <title>Immobilier à Herblay-sur-Seine (95220) : biens à vendre, estimation | Lou Boutigny</title>
 <meta name="description" content="Appartements et maisons à vendre à Herblay-sur-Seine : centre-ville, La Plaine, la Tournade, les Bellevues. Estimation gratuite avec Lou Boutigny. Réponse sous 24 h.">
 <link rel="canonical" href="https://louboutigny-immo.fr/immobilier-herblay-sur-seine/">
-<link rel="icon" href="/images/logo/icone-lou-boutigny.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/images/logo/icone-lou-boutigny.png">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/images/logo/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#6e1a2b">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:site_name" content="Lou Boutigny Immobilier">
@@ -74,6 +78,7 @@
     <div class="wrap">
       <h2>J'interviens aussi près de chez vous</h2>
       <ul class="city-links"><li><a href="/immobilier-pontoise/">Immobilier à Pontoise</a></li><li><a href="/immobilier-vexin/">Immobilier dans le Vexin</a></li><li><a href="/immobilier-beaumont-sur-oise/">Immobilier à Beaumont-sur-Oise</a></li><li><a href="/immobilier-us/">Immobilier à Us</a></li><li><a href="/">Tous mes biens et mon estimation</a></li></ul>
+      
     </div>
   </section>
 </main>
@@ -81,7 +86,7 @@
 <footer class="site-footer">
   <div class="wrap">
     <p><span class="hand footer-sign">Merci de votre visite !</span><br>© 2026 Lou Boutigny Immobilier · <a href="tel:+33782600650">07 82 60 06 50</a> · <a href="mailto:lou.boutigny.immo@gmail.com">lou.boutigny.immo@gmail.com</a></p>
-    <details class="legal">
+    <details class="legal" data-nosnippet>
       <summary>Mentions légales</summary>
       <p>Lou Boutigny, agent commercial immobilier indépendant, immatriculée au RSAC de Pontoise sous le n° 109 586 214, domiciliée à Us (95450). Titulaire d'attestations de collaborateur délivrées par la CCI Paris Île-de-France. Ne peut recevoir aucun fonds, effet ou valeur.</p>
       <p>Pour le compte de la SARL Srjac Gestion, 4 Résidence Les Châteaux, 95450 Ableiges (n° unique d'identification 984 413 427), carte professionnelle n° CPI 9501 2024 000 000 013 délivrée par la CCI Paris Île-de-France.</p>
@@ -91,16 +96,6 @@
   </div>
 </footer>
 
-<script>
-(function () {
-  var tgl = document.querySelector(".menu-toggle"), menu = document.getElementById("menu");
-  if (!tgl || !menu) return;
-  tgl.addEventListener("click", function () {
-    var open = tgl.getAttribute("aria-expanded") !== "true";
-    tgl.setAttribute("aria-expanded", String(open)); tgl.setAttribute("aria-label", open ? "Fermer le menu" : "Ouvrir le menu");
-    document.body.classList.toggle("menu-open", open);
-  });
-})();
-</script>
+<script src="/assets/menu.js" defer></script>
 </body>
 </html>

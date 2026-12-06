@@ -19,3 +19,11 @@
   to = "https://louboutigny-immo.fr/:splat"
   status = 301
   force = true
+
+# Sécurité : seuls les scripts du site (fichiers dans /assets) peuvent s'exécuter.
+# Aucun script n'est écrit directement dans les pages : cela bloque aussi le
+# badge « Powered by Netlify » qui masquait le bouton d'estimation sur mobile.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Content-Security-Policy = "script-src 'self'; object-src 'none'; base-uri 'self'"

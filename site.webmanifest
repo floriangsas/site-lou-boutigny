@@ -1,0 +1,13 @@
+{
+  "name": "Lou Boutigny Immobilier",
+  "short_name": "Lou Boutigny",
+  "lang": "fr",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#fdf8f3",
+  "theme_color": "#6e1a2b",
+  "icons": [
+    { "src": "/images/logo/favicon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/images/logo/favicon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
