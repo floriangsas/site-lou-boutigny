@@ -55,6 +55,16 @@ def slugify(t):
     t = unicodedata.normalize("NFKD", t).encode("ascii", "ignore").decode().lower()
     return re.sub(r"[^a-z0-9]+", "-", t).strip("-")
 
+DPE_COLORS = {"A": "#1a8f4a", "B": "#4fa83d", "C": "#a3c53a", "D": "#e3c22b", "E": "#e89a2c", "F": "#d9622b", "G": "#c0262d"}
+
+def dpe_html(b):
+    d = b.get("dpe", "")
+    if d in DPE_COLORS:
+        return f'<span class="dpe">DPE <b style="background:{DPE_COLORS[d]}">{d}</b></span>'
+    if d:
+        return f'<span class="dpe">DPE {html.escape(d)}</span>'
+    return '<span class="dpe">' + ("DPE non requis" if b["type"] == "Terrain" else "DPE sur l&#39;annonce") + '</span>'
+
 def ville_de(b):
     return re.sub(r"\s*\(.*\)", "", b["quartier"]).strip()
 
@@ -75,7 +85,7 @@ def card(b):
     return (f'<article class="card"><div class="card-media">{media}<div class="badges">{badges}</div></div>'
             f'<div class="card-body"><div class="card-top"><div><h3><a href="/biens/{b["slug"]}/">{e(b["titre"])}</a></h3><div class="where">{e(b["quartier"])}</div></div>'
             f'<div class="price">{fmt(b["prix"])} €</div></div><dl class="specs">{specs}</dl><p class="desc">{e(b["desc"])}</p></div>'
-            f'<div class="card-foot"><span class="dpe">{"DPE non requis" if b["type"] == "Terrain" else "DPE sur l&#39;annonce"}</span>{voir}'
+            f'<div class="card-foot">{dpe_html(b)}{voir}'
             f'<a class="btn btn-wine" href="/#contact">Demander une visite</a></div></article>')
 
 # 3. Pages : contenu écrit à la première personne, ton de Lou
@@ -463,7 +473,8 @@ def bien_page(b):
       <div>
         <dl class="specs">{card(b).split('<dl class="specs">')[1].split('</dl>')[0]}</dl>
         <p style="line-height:1.7">{e(b['desc'])}</p>
-        <p class="ref">{"DPE non requis pour un terrain." if b["type"] == "Terrain" else "Diagnostic de performance énergétique (DPE), honoraires et descriptif complet sur l'annonce."} Réf. {e(b['ref'])}.</p>
+        <p>{dpe_html(b)}</p>
+        <p class="ref">{"DPE non requis pour un terrain." if b["type"] == "Terrain" else "Honoraires et descriptif complet sur l'annonce."} Réf. {e(b['ref'])}.</p>
         <div class="hero-actions">
           <a class="btn btn-wine" href="tel:{TEL_LINK}">Appelez-moi · {TEL}</a>
           <a class="btn btn-ghost" href="/#contact">Demander une visite</a>
