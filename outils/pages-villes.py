@@ -55,6 +55,16 @@ def slugify(t):
     t = unicodedata.normalize("NFKD", t).encode("ascii", "ignore").decode().lower()
     return re.sub(r"[^a-z0-9]+", "-", t).strip("-")
 
+DPE_COLORS = {"A": "#1a8f4a", "B": "#4fa83d", "C": "#a3c53a", "D": "#e3c22b", "E": "#e89a2c", "F": "#d9622b", "G": "#c0262d"}
+
+def dpe_html(b):
+    d = b.get("dpe", "")
+    if d in DPE_COLORS:
+        return f'<span class="dpe">DPE <b style="background:{DPE_COLORS[d]}">{d}</b></span>'
+    if d:
+        return f'<span class="dpe">DPE {html.escape(d)}</span>'
+    return '<span class="dpe">' + ("DPE non requis" if b["type"] == "Terrain" else "DPE sur l&#39;annonce") + '</span>'
+
 def ville_de(b):
     return re.sub(r"\s*\(.*\)", "", b["quartier"]).strip()
 
@@ -75,7 +85,7 @@ def card(b):
     return (f'<article class="card"><div class="card-media">{media}<div class="badges">{badges}</div></div>'
             f'<div class="card-body"><div class="card-top"><div><h3><a href="/biens/{b["slug"]}/">{e(b["titre"])}</a></h3><div class="where">{e(b["quartier"])}</div></div>'
             f'<div class="price">{fmt(b["prix"])} €</div></div><dl class="specs">{specs}</dl><p class="desc">{e(b["desc"])}</p></div>'
-            f'<div class="card-foot"><span class="dpe">{"DPE non requis" if b["type"] == "Terrain" else "DPE sur l&#39;annonce"}</span>{voir}'
+            f'<div class="card-foot">{dpe_html(b)}{voir}'
             f'<a class="btn btn-wine" href="/#contact">Demander une visite</a></div></article>')
 
 # 3. Pages : contenu écrit à la première personne, ton de Lou
@@ -242,7 +252,7 @@ HEADER = """<header class="site-header">
   <div class="wrap">
     <a class="brand" href="/" aria-label="Lou Boutigny, accueil"><picture><source srcset="/images/logo/logo-lou-boutigny-blanc.svg" media="(prefers-color-scheme: dark)"><img src="/images/logo/logo-lou-boutigny-bordeaux.svg" alt="Lou Boutigny, Conseil immobilier" width="132" height="56"></picture></a>
     <div class="head-actions">
-      <a class="icon-btn" href="tel:+33782600650" aria-label="Appeler Lou au 07 82 60 06 50"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></a>
+      <a class="icon-btn" href="tel:+33782600650" aria-label="Appelez-moi au 07 82 60 06 50"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></a>
       <button class="icon-btn menu-toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="l1" d="M4 7h16"/><path class="l2" d="M4 12h16"/><path class="l3" d="M4 17h16"/></svg></button>
     </div>
     <nav class="nav" id="menu" aria-label="Navigation principale">
@@ -330,7 +340,7 @@ def page(p):
       <p class="lead">{e(p['lead'])}</p>
       <div class="hero-actions">
         <a class="btn btn-wine" href="/#estimation">Faire estimer mon bien gratuitement</a>
-        <a class="btn btn-ghost" href="tel:{TEL_LINK}">Appeler Lou · {TEL}</a>
+        <a class="btn btn-ghost" href="tel:{TEL_LINK}">Appelez-moi · {TEL}</a>
       </div>
     </div>
   </section>
@@ -362,7 +372,7 @@ def page(p):
 
 <footer class="site-footer">
   <div class="wrap">
-    <p><span class="hand footer-sign">Merci de votre visite !</span><br>© {datetime.date.today().year} Lou Boutigny Immobilier · <a href="tel:{TEL_LINK}">{TEL}</a> · <a href="mailto:{EMAIL}">{EMAIL}</a></p>
+    <p><span class="hand footer-sign">Merci de votre visite !</span><br>© {datetime.date.today().year} Lou Boutigny Immobilier · <a href="tel:{TEL_LINK}">{TEL}</a> · <a class="insta-link" href="https://www.instagram.com/agenceacdi_genicourt/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>Instagram de l'agence</a> · <a href="mailto:{EMAIL}">{EMAIL}</a></p>
     {legal}
   </div>
 </footer>
@@ -463,9 +473,10 @@ def bien_page(b):
       <div>
         <dl class="specs">{card(b).split('<dl class="specs">')[1].split('</dl>')[0]}</dl>
         <p style="line-height:1.7">{e(b['desc'])}</p>
-        <p class="ref">{"DPE non requis pour un terrain." if b["type"] == "Terrain" else "Diagnostic de performance énergétique (DPE), honoraires et descriptif complet sur l'annonce."} Réf. {e(b['ref'])}.</p>
+        <p>{dpe_html(b)}</p>
+        <p class="ref">{"DPE non requis pour un terrain." if b["type"] == "Terrain" else "Honoraires et descriptif complet sur l'annonce."} Réf. {e(b['ref'])}.</p>
         <div class="hero-actions">
-          <a class="btn btn-wine" href="tel:{TEL_LINK}">Appeler Lou · {TEL}</a>
+          <a class="btn btn-wine" href="tel:{TEL_LINK}">Appelez-moi · {TEL}</a>
           <a class="btn btn-ghost" href="/#contact">Demander une visite</a>
           {seloger}
         </div>
@@ -485,7 +496,7 @@ def bien_page(b):
 
 <footer class="site-footer">
   <div class="wrap">
-    <p><span class="hand footer-sign">Merci de votre visite !</span><br>© {datetime.date.today().year} Lou Boutigny Immobilier · <a href="tel:{TEL_LINK}">{TEL}</a> · <a href="mailto:{EMAIL}">{EMAIL}</a></p>
+    <p><span class="hand footer-sign">Merci de votre visite !</span><br>© {datetime.date.today().year} Lou Boutigny Immobilier · <a href="tel:{TEL_LINK}">{TEL}</a> · <a class="insta-link" href="https://www.instagram.com/agenceacdi_genicourt/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>Instagram de l'agence</a> · <a href="mailto:{EMAIL}">{EMAIL}</a></p>
     {legal}
   </div>
 </footer>

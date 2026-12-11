@@ -229,6 +229,8 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--wine); outl
 .contact-card p { margin: 0; }
 .coords dd a { color: inherit; text-decoration: none; border-bottom: 1px solid color-mix(in srgb, var(--wine) 35%, transparent); }
 .footer-sign { font-size: 1.6rem; }
+.insta-link { white-space: nowrap; }
+.insta-link svg { width: 1em; height: 1em; vertical-align: -.15em; margin-right: .3em; color: var(--wine); }
 @media (max-width: 860px) {
   .moi .wrap { grid-template-columns: 1fr; gap: 2rem; }
   .territoire { grid-template-columns: 1fr; gap: 1rem; }
