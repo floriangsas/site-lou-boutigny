@@ -75,6 +75,10 @@ def coupe(t, n=155):
         return t
     return t[:n - 1].rsplit(" ", 1)[0].rstrip(" ,;:") + "…"
 
+def fr(t):
+    """Corrige les prépositions devant « Le Perchay » et « Vexin » dans les textes générés."""
+    return t.replace("à Le Perchay", "au Perchay").replace("dans Vexin", "dans le Vexin").replace("Immobilier Le Perchay", "Immobilier au Perchay")
+
 def ville_de(b):
     return re.sub(r"\s*\(.*\)", "", b["quartier"]).strip()
 
@@ -108,7 +112,7 @@ PAGES = [
         "lead": "J'habite à Us. Quand je vous parle du village, de ses rues, de ses maisons en pierre et de ce que recherchent les acheteurs qui veulent s'installer dans le Vexin, je vous parle de chez moi.",
         "body": [
             ("Vendre sa maison à Us", "Vendre à Us, ce n'est pas vendre en ville. Les acheteurs qui arrivent ici cherchent du calme, un jardin, une maison avec du caractère, souvent en quittant l'agglomération de Cergy-Pontoise ou Paris. Je sais mettre en avant ce qui compte pour eux : le cadre du Parc naturel régional du Vexin français, les volumes, l'extérieur, la vie de village."),
-            ("Une estimation juste, faite sur place", "Je viens chez vous, je prends le temps de visiter, de vous écouter, et je vous donne un prix argumenté à partir des ventes récentes du secteur. Pas un chiffre flatteur pour décrocher un mandat : le prix auquel votre maison peut vraiment se vendre."),
+            ("Estimation gratuite de votre maison à Us", "Je viens chez vous, je prends le temps de visiter, de vous écouter, et je vous donne un prix argumenté à partir des ventes récentes du secteur. Pas un chiffre flatteur pour décrocher un mandat : le prix auquel votre maison peut vraiment se vendre."),
             ("Acheter à Us et autour", "Vous cherchez une maison à Us, à Ableiges ou dans un village voisin ? Dites-moi ce que vous voulez vraiment. Je connais les biens qui sortent, parfois avant qu'ils ne soient en ligne."),
         ],
         "voisins": ["immobilier-ableiges", "immobilier-le-perchay", "immobilier-santeuil", "immobilier-courcelles-sur-viosne", "immobilier-vexin", "immobilier-epiais-rhus"],
@@ -135,6 +139,7 @@ PAGES = [
         "body": [
             ("Un marché de villages", "Dans le Vexin, chaque village a son ambiance et son prix. Une maison au cœur d'un village ne se vend pas comme une maison en bordure de route, et une longère à rénover ne se vend pas comme une maison prête à habiter. Je vous aide à trouver le bon prix et les bons acheteurs."),
             ("Acheter une maison dans le Parc du Vexin français", "Beaucoup de communes font partie du Parc naturel régional du Vexin français. Pour les acheteurs, c'est un vrai atout. Pour un projet de travaux ou de construction, c'est aussi des règles à connaître : je vous oriente vers les bonnes personnes avant de signer."),
+            ("Un agent immobilier qui vit dans le Vexin", "Vous cherchez un agent immobilier dans le Vexin ? Je suis commerciale en immobilier et j'habite à Us : je connais les prix, les villages et les acheteurs du secteur, et je fais moi-même chaque visite."),
             ("Les villages où j'interviens le plus", "Us, Ableiges, Épiais-Rhus et les villages voisins du Vexin français. Je me déplace aussi partout dans le Val-d'Oise : si votre commune n'est pas dans la liste, appelez-moi quand même."),
         ],
         "voisins": ["immobilier-us", "immobilier-ableiges", "immobilier-epiais-rhus", "immobilier-santeuil", "immobilier-le-perchay", "immobilier-courcelles-sur-viosne", "immobilier-marines"],
@@ -148,8 +153,8 @@ PAGES = [
         "lead": "Pontoise, préfecture du Val-d'Oise, est à quelques minutes de chez moi. Centre historique, quartiers résidentiels, appartements proches des gares : chaque bien a son public.",
         "body": [
             ("Vendre un appartement ou une maison à Pontoise", "À Pontoise, les acheteurs comparent beaucoup : la proximité des transports, l'état de la copropriété, l'extérieur. Je vous aide à préparer votre bien et votre dossier pour que les visites se transforment en offres."),
-            ("Une estimation argumentée", "Je viens chez vous et je vous explique mon prix à partir des ventes récentes du quartier. Vous savez d'où vient le chiffre, et vous décidez en connaissance de cause."),
-            ("Acheter à Pontoise", "Premier achat, investissement locatif ou maison familiale : dites-moi votre projet, je vous propose les biens qui y répondent vraiment."),
+            ("Estimation d'appartement ou de maison à Pontoise", "Je viens chez vous et je vous explique mon prix à partir des ventes récentes du quartier. Vous savez d'où vient le chiffre, et vous décidez en connaissance de cause."),
+            ("Appartement ou maison à vendre à Pontoise", "Premier achat, investissement locatif ou maison familiale : dites-moi votre projet, je vous propose les biens qui y répondent vraiment."),
         ],
         "voisins": ["immobilier-vexin", "immobilier-us", "immobilier-ableiges", "immobilier-herblay-sur-seine"],
     },
@@ -173,7 +178,7 @@ PAGES = [
         "lead": "Herblay-sur-Seine est l'une des villes où j'ai le plus de biens en vente : du studio en centre-ville à la maison avec jardin. Je connais bien ses quartiers et ce que cherchent les acheteurs.",
         "body": [
             ("Des quartiers très différents", "Centre-ville, La Plaine, la Tournade, les Bellevues : à Herblay, le prix dépend beaucoup du quartier, de l'étage, de l'extérieur. Je vous donne une estimation qui tient compte de tout ça."),
-            ("Vendre sereinement", "Annonce soignée, visites filtrées, compte rendu après chaque visite, accompagnement jusqu'à la signature chez le notaire : vous savez toujours où en est votre vente."),
+            ("Vendre son appartement ou sa maison à Herblay", "Annonce soignée, visites filtrées, compte rendu après chaque visite, accompagnement jusqu'à la signature chez le notaire : vous savez toujours où en est votre vente."),
         ],
         "voisins": ["immobilier-pontoise", "immobilier-vexin", "immobilier-beaumont-sur-oise", "immobilier-us"],
     },
@@ -309,7 +314,9 @@ def page(p):
             {"@type": "ListItem", "position": 2, "name": f"Immobilier {court}", "item": url}]},
     ]
     a_dans = "dans" if p["ville"].startswith("le ") else "à"
-    titre_biens = f"Mes biens à vendre {a_dans} {court}" if p["slug"] != "immobilier-val-de-marne" else "Mes biens à vendre en bords de Marne"
+    titre_biens = {"immobilier-val-de-marne": "Mes biens à vendre en bords de Marne",
+                   "immobilier-vexin": "Mes maisons et terrains à vendre dans le Vexin",
+                   "immobilier-le-perchay": "Mes biens à vendre au Perchay"}.get(p["slug"], f"Mes biens à vendre {a_dans} {court}")
     return f"""<!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -395,7 +402,7 @@ def page(p):
 for p in PAGES:
     d = ROOT / p["slug"]
     d.mkdir(exist_ok=True)
-    (d / "index.html").write_text(page(p), encoding="utf-8")
+    (d / "index.html").write_text(fr(page(p)), encoding="utf-8")
 
 # 4. Une page par bien
 def page_ville_de(b):
@@ -524,10 +531,10 @@ def bien_page(b):
 for b in BIENS:
     d = ROOT / "biens" / b["slug"]
     d.mkdir(exist_ok=True)
-    (d / "index.html").write_text(bien_page(b), encoding="utf-8")
+    (d / "index.html").write_text(fr(bien_page(b)), encoding="utf-8")
 
 # 4 bis. Page 404 (servie automatiquement par Netlify pour toute adresse inconnue)
-liens_404 = "".join(f'<li><a href="/{p["slug"]}/">Immobilier {"en bords de Marne" if p["slug"] == "immobilier-val-de-marne" else ("dans " + p["ville"] if p["ville"].startswith("le ") else "à " + p["ville"])}</a></li>' for p in PAGES)
+liens_404 = fr("".join(f'<li><a href="/{p["slug"]}/">Immobilier {"en bords de Marne" if p["slug"] == "immobilier-val-de-marne" else ("dans " + p["ville"] if p["ville"].startswith("le ") else "à " + p["ville"])}</a></li>' for p in PAGES))
 (ROOT / "404.html").write_text(f"""<!DOCTYPE html>
 <html lang="fr">
 <head>
