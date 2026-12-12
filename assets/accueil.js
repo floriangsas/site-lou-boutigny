@@ -47,7 +47,7 @@
 
   function card(b) {
     var badges = '<span class="badge">' + b.type + '</span>' + (b.statut ? '<span class="badge status">' + b.statut + '</span>' : '') + (b.exemple ? '<span class="badge">Exemple</span>' : '');
-    var media = b.photo ? '<img src="' + b.photo + '" alt="' + b.titre + ', ' + b.quartier + '" loading="lazy" referrerpolicy="no-referrer" data-scene="' + b.scene + '">' : scene(b.scene);
+    var media = b.photo ? '<img src="' + b.photo + '" alt="' + b.titre + ', ' + b.quartier + '" width="525" height="394" loading="lazy" referrerpolicy="no-referrer" data-scene="' + b.scene + '">' : scene(b.scene);
     var specs = b.type === "Local commercial"
       ? '<div><dt>Surface de vente</dt><dd>' + fmt.format(b.surface) + ' m²</dd></div><div><dt>Prix / m²</dt><dd>' + fmt.format(Math.round(b.prix / b.surface)) + ' €</dd></div><div><dt>Usage</dt><dd>Commerce</dd></div>'
       : b.type === "Terrain"
